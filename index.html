@@ -413,6 +413,132 @@
       });
     }
 
+    // ─── AMMO CHART ───────────────────────────────────────────────────────────
+    let ammoData = [];
+    let ammoFiltered = [];
+    let ammoSortKey = 'penetrationPower';
+    let ammoSortDir = -1; // -1 = desc
+    let ammoCaliberFilter = 'all';
+    let ammoLoaded = false;
+
+    async function loadAmmo() {
+      if (ammoLoaded) return;
+      const query = `{ ammo { item { name shortName } caliber damage penetrationPower armorDamage fragmentationChance initialSpeed tracer } }`;
+      try {
+        const res = await fetch('https://api.tarkov.dev/graphql', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const json = await res.json();
+        if (json.errors) throw new Error(json.errors[0].message);
+        ammoData = json.data.ammo
+          .filter(a => a.item && a.caliber)
+          .map(a => ({
+            name:               a.item.name,
+            shortName:          a.item.shortName,
+            caliber:            a.caliber.replace('Caliber','').replace(/([A-Z])/g,' $1').trim(),
+            caliberRaw:         a.caliber,
+            damage:             a.damage            || 0,
+            penetrationPower:   a.penetrationPower  || 0,
+            armorDamage:        a.armorDamage        || 0,
+            fragmentationChance:Math.round((a.fragmentationChance || 0) * 100),
+            initialSpeed:       a.initialSpeed       || 0,
+            tracer:             a.tracer,
+          }));
+        ammoLoaded = true;
+        buildCaliberButtons();
+        applyAmmoFilter();
+        document.getElementById('ammo-loading').style.display = 'none';
+        document.getElementById('ammo-table-wrap').style.display = 'block';
+      } catch(e) {
+        document.getElementById('ammo-loading').style.display = 'none';
+        const err = document.getElementById('ammo-error');
+        err.style.display = 'block';
+        err.textContent = '⚠ Fehler beim Laden: ' + e.message + ' — Bitte Seite neu laden.';
+      }
+    }
+
+    function buildCaliberButtons() {
+      const calibers = ['all', ...new Set(ammoData.map(a => a.caliber).sort())];
+      const wrap = document.getElementById('ammo-caliber-btns');
+      wrap.innerHTML = '';
+      calibers.forEach(cal => {
+        const btn = document.createElement('button');
+        btn.className = 'ammo-cal-btn' + (cal === 'all' ? ' active' : '');
+        btn.textContent = cal === 'all' ? 'Alle' : cal;
+        btn.onclick = () => {
+          ammoCaliberFilter = cal;
+          document.querySelectorAll('.ammo-cal-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyAmmoFilter();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    window.filterAmmo = () => { applyAmmoFilter(); };
+
+    function applyAmmoFilter() {
+      const search = (document.getElementById('ammo-search')?.value || '').toLowerCase();
+      ammoFiltered = ammoData.filter(a => {
+        if (ammoCaliberFilter !== 'all' && a.caliber !== ammoCaliberFilter) return false;
+        if (search && !a.name.toLowerCase().includes(search) && !a.shortName.toLowerCase().includes(search) && !a.caliber.toLowerCase().includes(search)) return false;
+        return true;
+      });
+      sortAndRenderAmmo();
+    }
+
+    window.sortAmmo = (key) => {
+      if (ammoSortKey === key) ammoSortDir *= -1;
+      else { ammoSortKey = key; ammoSortDir = -1; }
+      // update header classes
+      document.querySelectorAll('.ammo-table th').forEach(th => { th.classList.remove('sort-asc','sort-desc'); });
+      const ths = document.querySelectorAll('.ammo-table th');
+      const cols = ['caliber','name','damage','penetrationPower','armorDamage','fragmentationChance','initialSpeed','bar'];
+      const idx = cols.indexOf(key);
+      if (idx >= 0 && ths[idx]) ths[idx].classList.add(ammoSortDir === 1 ? 'sort-asc' : 'sort-desc');
+      sortAndRenderAmmo();
+    };
+
+    function sortAndRenderAmmo() {
+      const sorted = [...ammoFiltered].sort((a, b) => {
+        let av = a[ammoSortKey], bv = b[ammoSortKey];
+        if (typeof av === 'string') return av.localeCompare(bv) * ammoSortDir;
+        return (av - bv) * ammoSortDir;
+      });
+      const maxPen = Math.max(...ammoData.map(a => a.penetrationPower), 1);
+      const tbody = document.getElementById('ammo-tbody');
+      tbody.innerHTML = '';
+      sorted.forEach(a => {
+        const penPct = Math.round(a.penetrationPower / maxPen * 100);
+        const penClass = a.penetrationPower >= 50 ? 'pen-high' : a.penetrationPower >= 25 ? 'pen-mid' : 'pen-low';
+        const penValClass = a.penetrationPower >= 50 ? 'hi' : a.penetrationPower >= 25 ? 'mid' : 'lo';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><span class="ammo-cal-tag">${a.caliber}</span></td>
+          <td><span class="ammo-name">${a.name}</span>${a.tracer ? ' <span style="font-family:\'Share Tech Mono\';font-size:9px;color:var(--yellow);border:1px solid var(--yellow);padding:1px 4px;border-radius:2px;">TRACER</span>' : ''}</td>
+          <td><span class="ammo-val">${a.damage}</span></td>
+          <td><span class="ammo-val ${penValClass}">${a.penetrationPower}</span></td>
+          <td><span class="ammo-val">${a.armorDamage}%</span></td>
+          <td><span class="ammo-val">${a.fragmentationChance}%</span></td>
+          <td><span class="ammo-val" style="color:var(--text-dim)">${a.initialSpeed || '–'}</span></td>
+          <td><div class="ammo-pen-bar-wrap"><div class="ammo-pen-bar ${penClass}" style="width:${penPct}%"></div></div></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      if (sorted.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;font-family:\'Share Tech Mono\'">Keine Treffer</td></tr>';
+      }
+    }
+
+    // Load ammo when tab is opened
+    const origSwitchTab = window.switchTab;
+    window.switchTab = (tab) => {
+      origSwitchTab(tab);
+      if (tab === 'ammo') loadAmmo();
+    };
+
     // ─── IMAGE MODAL ──────────────────────────────────────────────────────────
     window.openModal  = src => { document.getElementById('modal-img').src = src; document.getElementById('img-modal').classList.add('open'); };
     window.closeModal = ()  => { document.getElementById('img-modal').classList.remove('open'); };
@@ -591,6 +717,40 @@
     .add-btn { display:inline-flex; align-items:center; gap:6px; background:transparent; border:1px solid var(--accent); color:var(--accent); font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:7px 14px; border-radius:3px; cursor:pointer; transition:all 0.2s; margin-top:16px; }
     .add-btn:hover { background:rgba(200,168,75,0.1); }
 
+    /* ── AMMO CHART ── */
+    .ammo-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+    .ammo-search-wrap { flex:0 0 220px; }
+    .ammo-caliber-btns { display:flex; flex-wrap:wrap; gap:5px; flex:1; }
+    .ammo-cal-btn { background:var(--surface); border:1px solid var(--border); color:var(--text-dim); font-family:'Share Tech Mono'; font-size:10px; padding:4px 9px; border-radius:3px; cursor:pointer; transition:all 0.15s; white-space:nowrap; }
+    .ammo-cal-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .ammo-cal-btn.active { border-color:var(--accent); color:var(--accent); background:rgba(200,168,75,0.1); }
+    .ammo-legend { display:flex; align-items:center; gap:6px; font-family:'Share Tech Mono'; font-size:10px; color:var(--text-dim); white-space:nowrap; }
+    .ammo-leg-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:8px; }
+    .ammo-loading { display:flex; align-items:center; gap:12px; color:var(--text-dim); font-family:'Share Tech Mono'; font-size:13px; padding:40px 0; }
+    .ammo-spinner { width:20px; height:20px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .ammo-error { color:var(--red); font-family:'Share Tech Mono'; font-size:13px; padding:20px; background:rgba(224,80,80,0.08); border:1px solid rgba(224,80,80,0.3); border-radius:6px; }
+    .ammo-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .ammo-table thead th { font-family:'Share Tech Mono'; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); background:var(--surface2); padding:9px 10px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+    .ammo-table th.sortable { cursor:pointer; user-select:none; }
+    .ammo-table th.sortable:hover { color:var(--accent); }
+    .ammo-table th.sort-asc .sort-icon::after  { content:'▲'; }
+    .ammo-table th.sort-desc .sort-icon::after { content:'▼'; }
+    .sort-icon { font-size:9px; opacity:0.5; }
+    .ammo-table td { padding:7px 10px; border-bottom:1px solid rgba(42,48,64,0.6); vertical-align:middle; }
+    .ammo-table tr:hover td { background:rgba(200,168,75,0.04); }
+    .ammo-cal-tag { font-family:'Share Tech Mono'; font-size:10px; color:var(--text-dim); background:var(--surface2); border:1px solid var(--border); padding:2px 6px; border-radius:2px; white-space:nowrap; }
+    .ammo-name { font-weight:600; color:#fff; }
+    .ammo-pen-bar-wrap { width:100px; height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; }
+    .ammo-pen-bar { height:100%; border-radius:4px; transition:width 0.4s; }
+    .pen-high   { background:linear-gradient(to right,#e05050,#ff7070); }
+    .pen-mid    { background:linear-gradient(to right,#e8a030,#f0c040); }
+    .pen-low    { background:linear-gradient(to right,#3a9a6a,#4caf7d); }
+    .ammo-val   { font-family:'Share Tech Mono'; font-size:12px; }
+    .ammo-val.hi  { color:var(--red); font-weight:700; }
+    .ammo-val.mid { color:var(--yellow); }
+    .ammo-val.lo  { color:var(--green); }
+
     #save-indicator { position:fixed; bottom:20px; right:24px; font-family:'Share Tech Mono'; font-size:12px; padding:8px 14px; border-radius:4px; background:rgba(76,175,125,0.15); border:1px solid var(--green); color:var(--green); z-index:999; opacity:0; transition:opacity 0.3s; pointer-events:none; }
     #save-indicator.show { opacity:1; }
 
@@ -619,6 +779,7 @@
         <button class="tab-btn" data-tab="notes"    onclick="switchTab('notes')">📝 Notizen</button>
         <button class="tab-btn" data-tab="questItems" onclick="switchTab('questItems')">📦 Quest Items</button>
         <button class="tab-btn" data-tab="items"    onclick="switchTab('items')">🎒 Items</button>
+        <button class="tab-btn" data-tab="ammo"      onclick="switchTab('ammo')">🔫 Ammo Chart</button>
         <button class="tab-btn" data-tab="order"    onclick="switchTab('order')">🗺️ Reihenfolge</button>
       </nav>
       <div class="header-right">
@@ -679,6 +840,43 @@
         <table>
           <thead><tr><th>Station</th><th>Lv.</th><th>Item</th><th>Benötigt</th><th>Habe ich</th><th>Fehlt</th><th>Status</th></tr></thead>
           <tbody id="item-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Ammo Chart -->
+    <div class="tab-panel" id="tab-ammo">
+      <div class="ammo-toolbar">
+        <div class="ammo-search-wrap">
+          <input class="filter-input" id="ammo-search" type="text" placeholder="Ammo suchen…" oninput="filterAmmo()">
+        </div>
+        <div id="ammo-caliber-btns" class="ammo-caliber-btns"></div>
+        <div class="ammo-legend">
+          <span class="ammo-leg-dot" style="background:var(--red)"></span>Hoher Pen
+          <span class="ammo-leg-dot" style="background:var(--yellow)"></span>Mittel
+          <span class="ammo-leg-dot" style="background:var(--green)"></span>Niedriger Pen
+        </div>
+      </div>
+      <div id="ammo-loading" class="ammo-loading">
+        <div class="ammo-spinner"></div>
+        Lade Ammo-Daten von tarkov.dev…
+      </div>
+      <div id="ammo-error" class="ammo-error" style="display:none"></div>
+      <div id="ammo-table-wrap" style="display:none">
+        <table id="ammo-table" class="ammo-table">
+          <thead>
+            <tr>
+              <th onclick="sortAmmo('caliber')" class="sortable">Kaliber <span class="sort-icon">↕</span></th>
+              <th onclick="sortAmmo('name')" class="sortable">Name <span class="sort-icon">↕</span></th>
+              <th onclick="sortAmmo('damage')" class="sortable">Dmg <span class="sort-icon">↕</span></th>
+              <th onclick="sortAmmo('penetrationPower')" class="sortable">Pen <span class="sort-icon">↕</span></th>
+              <th onclick="sortAmmo('armorDamage')" class="sortable">Armor Dmg% <span class="sort-icon">↕</span></th>
+              <th onclick="sortAmmo('fragmentationChance')" class="sortable">Frag% <span class="sort-icon">↕</span></th>
+              <th onclick="sortAmmo('initialSpeed')" class="sortable">m/s <span class="sort-icon">↕</span></th>
+              <th>Pen Bar</th>
+            </tr>
+          </thead>
+          <tbody id="ammo-tbody"></tbody>
         </table>
       </div>
     </div>
