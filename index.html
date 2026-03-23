@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>☠ EFT Hideout Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <script>
+    // ─── RAW DATA ─────────────────────────────────────────────────────────────
+    const RAW = {"stations": [{"name": "🌬️ Air Filtering Unit", "kategorie": "Passive Bonus", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "5x Gas mask air filter\n3x Military corrugated tube\n5x Military power filter", "voraussetzungen": "Generator Lv3, Vents Lv3", "nutzen": "Physical skill XP +40%"}, {"name": "₿ Bitcoin Farm", "kategorie": "Income", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "15x CPU fan\n10x Power cord\n10x Power supply unit\n5x T-Shaped plug\n1x VPX Flash S...", "voraussetzungen": "Intelligence Centre Lv2", "nutzen": "10 GPU slots → produce Bitcoins"}, {"name": "🍶 Booze Generator", "kategorie": "Crafting", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "2x Analogue thermometer\n5x Corrugated hose\n2x Metal spare parts\n1x Pipe grip wre...", "voraussetzungen": "–", "nutzen": "Craft Fierce Hatchling Moonshine"}, {"name": "🔮 Cultist Circle", "kategorie": "Special", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "Already built in Hideout (chalk circle)", "voraussetzungen": "Shooting Range Lv1, Rest Space Lv2", "nutzen": "Sacrifice items → receive random rewards"}, {"name": "🧱 Defective Wall", "kategorie": "Special", "maxLv": 6, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "Already present (just mop it)", "voraussetzungen": "–", "nutzen": "Reduces penalties (-12% Strength, -12% Health regen)"}, {"name": "🪖 Gear Rack", "kategorie": "Display", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "2x Bolt\n2x Screw nut\n2x Metal spare parts\n1x Plywood", "voraussetzungen": "Illumination Lv1", "nutzen": "Display gear on mannequins (1 slot)"}, {"name": "⚡ Generator", "kategorie": "Infrastructure", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Spark plug", "voraussetzungen": "Security Lv1", "nutzen": "Powers Hideout – 2 fuel slots"}, {"name": "🏋️ Gym", "kategorie": "Training", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Toolset\n1x Electric drill\n1x Metal cutting scissors\n3x Screw nut\n3x Bolt\n1x W...", "voraussetzungen": "Defective Wall Lv6", "nutzen": "Train Strength & Endurance skills directly"}, {"name": "🏆 Hall of Fame", "kategorie": "Display", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Lucky Scav Junk box\n2x Bronze lion\n2x Golden neck chain", "voraussetzungen": "Illumination Lv1", "nutzen": "Display dogtags & collectibles (needs opp. faction tags)"}, {"name": "🔥 Heating", "kategorie": "Passive Bonus", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "2x Classic matches", "voraussetzungen": "–", "nutzen": "Energy regen +2.4/hr"}, {"name": "💡 Illumination", "kategorie": "Infrastructure", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Crickent lighter", "voraussetzungen": "–", "nutzen": "Candle lighting – unlocks other modules"}, {"name": "🧠 Intelligence Centre", "kategorie": "Crafting", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Factory plan map\n1x Intelligence folder\n1x Topographic survey map", "voraussetzungen": "Security Lv2, Vents Lv2", "nutzen": "Scav cooldown -15% | Quest money +5%"}, {"name": "🚽 Lavatory", "kategorie": "Crafting", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Awl\n1x Soap\n1x Toilet paper\n1x Toothbrush", "voraussetzungen": "–", "nutzen": "Craft armor, fabrics, bandages | Works without power!"}, {"name": "📚 Library", "kategorie": "Passive Bonus", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x BakeEzy cookbook\n2x Chainlet\n2x Diary\n1x Horse figurine\n2x Slim diary\n5x Tech...", "voraussetzungen": "Rest Space Lv3", "nutzen": "Raid XP +15% | Practical skill XP +30%"}, {"name": "🏥 Medstation", "kategorie": "Crafting", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "2x Aseptic bandage\n1x Bottle of OLOLO Multivitamins\n1x Disposable syringe\n1x Pil...", "voraussetzungen": "–", "nutzen": "Craft meds | HP regen +27.4/hr"}, {"name": "🥫 Nutrition Unit", "kategorie": "Crafting", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Can of white salt\n1x Phase control relay\n1x Power cord", "voraussetzungen": "Generator Lv1", "nutzen": "Craft food/drinks | Energy regen +6/hr"}, {"name": "🛏️ Rest Space", "kategorie": "Passive Bonus", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Classic matches\n1x Duct tape", "voraussetzungen": "Vents Lv1", "nutzen": "Negative effects removed 10% faster"}, {"name": "🎒 Scav Case", "kategorie": "Income", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "3x Bronze lion\n3x Fierce Hatchling Moonshine\n8x Golden neck chain\n1x Golden Roos...", "voraussetzungen": "Intelligence Centre Lv2", "nutzen": "Send Scavs to raid for items (2.5k/15k/95k ₽ or Moonshine/Intel)"}, {"name": "🔒 Security", "kategorie": "Infrastructure", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "1x Construction measuring tape", "voraussetzungen": "–", "nutzen": "Prereq only – unlocks Generator & other modules"}, {"name": "🎯 Shooting Range", "kategorie": "Training", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "5x Bolt\n3x Duct tape\n2x Metal spare parts\n4x Pack of nails\n2x Pack of screws\n5x ...", "voraussetzungen": "Illumination Lv2", "nutzen": "Test weapons without using ammo"}, {"name": "☀️ Solar Power", "kategorie": "Infrastructure", "maxLv": 1, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "10x Military cable\n10x Military power filter\n4x Phased array element\n3x Working ...", "voraussetzungen": "Generator Lv3, Workbench Lv3", "nutzen": "Fuel consumption -50% (huge long-term savings!)"}, {"name": "📦 Stash", "kategorie": "Storage", "maxLv": 4, "aktLv": 4, "status": "✅ Maxed!", "nextUpgrade": "–", "voraussetzungen": "Unheard Edition", "nutzen": "10×72 stash size"}, {"name": "💨 Vents", "kategorie": "Infrastructure", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "–", "voraussetzungen": "–", "nutzen": "Prereq only – enables other modules"}, {"name": "💧 Water Collector", "kategorie": "Passive Bonus", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "5x Bolt\n4x Corrugated hose\n3x Duct tape\n5x Screw nut", "voraussetzungen": "–", "nutzen": "Hydration regen +6/hr"}, {"name": "🔫 Weapon Rack", "kategorie": "Display", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "2x Bolt\n2x Screw nut\n2x Metal spare parts\n1x Plywood", "voraussetzungen": "Illumination Lv3", "nutzen": "Display 1 weapon"}, {"name": "🔧 Workbench", "kategorie": "Crafting", "maxLv": 3, "aktLv": 0, "status": "🔴 Nicht gebaut", "nextUpgrade": "2x Bolt\n1x Leatherman Multitool\n2x Screw nut", "voraussetzungen": "–", "nutzen": "Craft weapons, ammo, electronics | Weapon modification"}], "quests": [{"nr": "1", "haendler": "Prapor", "name": "Shooting Cans", "status": "🟢 Abgeschlossen", "karte": "Factory", "hideout": "Nein", "notizen": "5x Tushonka abgeben. Einfacher Einstieg-Quest."}, {"nr": "2", "haendler": "Prapor", "name": "Debut", "status": "🟡 In Bearbeitung", "karte": "Customs", "hideout": "Nein", "notizen": "5 Scavs auf Customs killen. Achtung: nur PMC-Raids zählen!"}, {"nr": "3", "haendler": "Prapor", "name": "Checking", "status": "🔴 Nicht gestartet", "karte": "Customs", "hideout": "Nein", "notizen": "Zwei Locations auf Customs inspizieren."}, {"nr": "4", "haendler": "Therapist", "name": "Sanitar", "status": "🔴 Nicht gestartet", "karte": "Shoreline", "hideout": "Nein", "notizen": "Shoreline Health Resort: Büro & Tresor-Schlüssel nötig."}, {"nr": "5", "haendler": "Therapist", "name": "Supply Plans", "status": "🔴 Nicht gestartet", "karte": "–", "hideout": "Nein", "notizen": "Übergabe-Quest: mehrere Med-Items abgeben."}, {"nr": "6", "haendler": "Skier", "name": "Bad Rep Evidence", "status": "🔴 Nicht gestartet", "karte": "–", "hideout": "Nein", "notizen": "Docs-Tasche aus Customs finden und abgeben."}, {"nr": "7", "haendler": "Mechanic", "name": "Gunsmith Part 1", "status": "🟡 In Bearbeitung", "karte": "–", "hideout": "Ja", "notizen": "MP-133 modifizieren: Workbench Lv1 nötig. Mod-Liste beachten!"}, {"nr": "8", "haendler": "Mechanic", "name": "Gunsmith Part 9", "status": "🔴 Nicht gestartet", "karte": "–", "hideout": "Ja", "notizen": "ADAR Build – braucht Workbench Lv2."}, {"nr": "9", "haendler": "Ragman", "name": "Dressed to Kill", "status": "🔴 Nicht gestartet", "karte": "–", "hideout": "Nein", "notizen": "Verschiedene Kleidungsstücke anziehen und raiden."}, {"nr": "10", "haendler": "Jaeger", "name": "Introduction", "status": "🔴 Nicht gestartet", "karte": "Woods", "hideout": "Nein", "notizen": "Note am Jäger-Hütte auf Woods finden."}, {"nr": "11", "haendler": "Peacekeeper", "name": "Humanitarian Supplies", "status": "🔴 Nicht gestartet", "karte": "–", "hideout": "Nein", "notizen": "15x MRE abgeben. Tauschen oder finden auf Reserve/Customs."}, {"nr": "12", "haendler": "Lightkeeper", "name": "The Stylish One", "status": "🔴 Nicht gestartet", "karte": "Lighthouse", "hideout": "Nein", "notizen": "Erster Lightkeeper-Quest. Vorsicht: Rogues & USEC."}, {"nr": "13", "haendler": "Prapor", "name": "", "status": "🔴 Nicht gestartet", "karte": "", "hideout": "Nein", "notizen": ""}], "upgrades": [{"prio": "1", "station": "🔒 Security Lv1", "voraussetzungen": "–", "warum": "Grundvoraussetzung für alles andere", "phase": "Phase 1\nInfrastruktur"}, {"prio": "2", "station": "⚡ Generator Lv1", "voraussetzungen": "Security Lv1", "warum": "Power für alle Stationen", "phase": "Phase 1\nInfrastruktur"}, {"prio": "3", "station": "💡 Illumination Lv1", "voraussetzungen": "–", "warum": "Sehr billig, schaltet Security Lv2 frei", "phase": "Phase 1\nInfrastruktur"}, {"prio": "4", "station": "🚽 Lavatory Lv1", "voraussetzungen": "–", "warum": "Kein Power nötig, günstige Crafts", "phase": "Phase 1\nInfrastruktur"}, {"prio": "5", "station": "💨 Vents Lv1", "voraussetzungen": "–", "warum": "Kostet nur 25k ₽, Prereq für viele", "phase": "Phase 1\nInfrastruktur"}, {"prio": "6", "station": "🛏️ Rest Space Lv1", "voraussetzungen": "Vents Lv1", "warum": "Billig, HP-Boni beginnen sofort", "phase": "Phase 1\nInfrastruktur"}, {"prio": "7", "station": "🔥 Heating Lv1", "voraussetzungen": "–", "warum": "25k ₽, Energy-Regen startet", "phase": "Phase 1\nInfrastruktur"}, {"prio": "8", "station": "💧 Water Collector Lv1", "voraussetzungen": "–", "warum": "Hydration-Regen, Prereq für Lavatory Lv2", "phase": "Phase 1\nInfrastruktur"}, {"prio": "9", "station": "🏥 Medstation Lv1", "voraussetzungen": "–", "warum": "HP-Regen + wichtige Med-Crafts", "phase": "Phase 1\nCrafting"}, {"prio": "10", "station": "🔧 Workbench Lv1", "voraussetzungen": "–", "warum": "Ammo- und Waffen-Crafts freischalten", "phase": "Phase 1\nCrafting"}, {"prio": "11", "station": "🔒 Security Lv2", "voraussetzungen": "Illumination Lv1", "warum": "Prereq für Intelligence Centre", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "12", "station": "💨 Vents Lv2", "voraussetzungen": "–", "warum": "Prereq für Generator Lv2", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "13", "station": "⚡ Generator Lv2", "voraussetzungen": "Security Lv2, Vents Lv2", "warum": "Mehr Fuel-Slots, schaltet viele Lv3 frei", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "14", "station": "🧠 Intelligence Centre Lv1", "voraussetzungen": "Security Lv2, Vents Lv2", "warum": "Scav CD -15%, Quest-Bonus +5%", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "15", "station": "💡 Illumination Lv2", "voraussetzungen": "Generator Lv1", "warum": "Prereq für Workbench Lv2, Shooting Range", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "16", "station": "🎯 Shooting Range Lv1", "voraussetzungen": "Illumination Lv2", "warum": "Waffen testen ohne Munition zu verbrauchen", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "17", "station": "🔧 Workbench Lv2", "voraussetzungen": "Illumination Lv2", "warum": "Bessere Ammo-Crafts (PP, M856A1 etc.)", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "18", "station": "🚽 Lavatory Lv2", "voraussetzungen": "Vents Lv1, Water Collector Lv1", "warum": "Mehr Crafts, Voraus für Nutrition Lv2", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "19", "station": "🥫 Nutrition Unit Lv1", "voraussetzungen": "Generator Lv1", "warum": "Food/Drink Crafts, Energy-Regen", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "20", "station": "🏥 Medstation Lv2", "voraussetzungen": "–", "warum": "Stims, Morphine, höherer HP-Regen", "phase": "Phase 2\nFrüh-Spiel"}, {"prio": "21", "station": "🔒 Security Lv3", "voraussetzungen": "Illumination Lv3", "warum": "Prereq für Generator Lv3", "phase": "Phase 3\nMid-Game"}, {"prio": "22", "station": "💡 Illumination Lv3", "voraussetzungen": "Generator Lv2, Workbench Lv1", "warum": "Prereq für Security Lv3", "phase": "Phase 3\nMid-Game"}, {"prio": "23", "station": "💨 Vents Lv3", "voraussetzungen": "Generator Lv2", "warum": "Prereq für Generator Lv3", "phase": "Phase 3\nMid-Game"}, {"prio": "24", "station": "⚡ Generator Lv3", "voraussetzungen": "Security Lv3, Vents Lv3", "warum": "6 Fuel-Slots, Prereq für BTC Farm", "phase": "Phase 3\nMid-Game"}, {"prio": "25", "station": "🔥 Heating Lv3", "voraussetzungen": "Generator Lv2, Workbench Lv2", "warum": "Max Energy-Regen + neg. Effekte -50%", "phase": "Phase 3\nMid-Game"}, {"prio": "26", "station": "🛏️ Rest Space Lv2", "voraussetzungen": "Generator Lv2, Heating Lv2", "warum": "HP-Regen startet richtig", "phase": "Phase 3\nMid-Game"}, {"prio": "27", "station": "🥫 Nutrition Unit Lv2", "voraussetzungen": "Lavatory Lv2", "warum": "Mehr Crafts, HP-Regen beginnt", "phase": "Phase 3\nMid-Game"}, {"prio": "28", "station": "🏥 Medstation Lv3", "voraussetzungen": "Generator Lv2, Lavatory Lv2", "warum": "LEDX-Craft! Grizzly, AFAK, Propital", "phase": "Phase 3\nMid-Game"}, {"prio": "29", "station": "🧠 Intelligence Centre Lv2", "voraussetzungen": "Medstation Lv3, Nutrition Lv3...", "warum": "VPX-Craft, Scav CD -25%", "phase": "Phase 3\nMid-Game"}, {"prio": "30", "station": "🔧 Workbench Lv3", "voraussetzungen": "Generator Lv2, Stash Lv2", "warum": "Top-Tier Ammo: M995, PPBS, 7.62 BP", "phase": "Phase 3\nMid-Game"}, {"prio": "31", "station": "💧 Water Collector Lv3", "voraussetzungen": "Generator Lv3, Heating Lv3", "warum": "Prereq für BTC Farm Lv3", "phase": "Phase 4\nLate-Game"}, {"prio": "32", "station": "₿ Bitcoin Farm Lv1", "voraussetzungen": "Intelligence Centre Lv2", "warum": "Passives Einkommen – 10 GPU-Slots", "phase": "Phase 4\nLate-Game"}, {"prio": "33", "station": "₿ Bitcoin Farm Lv2", "voraussetzungen": "Generator Lv3", "warum": "25 GPU-Slots – viel mehr BTC", "phase": "Phase 4\nLate-Game"}, {"prio": "34", "station": "🍶 Booze Generator Lv1", "voraussetzungen": "–", "warum": "Moonshine für Scav Case & Verkauf", "phase": "Phase 4\nLate-Game"}, {"prio": "35", "station": "🎒 Scav Case Lv1", "voraussetzungen": "Intelligence Centre Lv2", "warum": "Passive Item-Farm mit Scavs", "phase": "Phase 4\nLate-Game"}, {"prio": "36", "station": "🛏️ Rest Space Lv3", "voraussetzungen": "Generator Lv3, Heating Lv3", "warum": "Max HP-Regen + Energy Reserve +10", "phase": "Phase 4\nLate-Game"}, {"prio": "37", "station": "🥫 Nutrition Unit Lv3", "voraussetzungen": "Generator Lv2, Lavatory Lv2...", "warum": "Max Crafts + Energy + Hydration Regen", "phase": "Phase 4\nLate-Game"}, {"prio": "38", "station": "🧠 Intelligence Centre Lv3", "voraussetzungen": "–", "warum": "Flea Fee -30%, Scav CD -35%, GPU-Craft!", "phase": "Phase 4\nLate-Game"}, {"prio": "39", "station": "🌬️ Air Filtering Unit", "voraussetzungen": "Generator Lv3, Vents Lv3", "warum": "Physical Skill XP +40% – sehr stark", "phase": "Phase 4\nLate-Game"}, {"prio": "40", "station": "🧱 Defective Wall Lv6", "voraussetzungen": "–", "warum": "Schrittweise abbauen, Gym freischalten", "phase": "Phase 4\nLate-Game"}, {"prio": "41", "station": "🏋️ Gym Lv1", "voraussetzungen": "Defective Wall Lv6", "warum": "Direktes Strength & Endurance Training", "phase": "Phase 4\nLate-Game"}, {"prio": "42", "station": "📚 Library Lv1", "voraussetzungen": "Rest Space Lv3", "warum": "Raid XP +15%, Practical Skills +30%", "phase": "Phase 4\nLate-Game"}, {"prio": "43", "station": "☀️ Solar Power Lv1", "voraussetzungen": "Generator Lv3, Workbench Lv3", "warum": "Fuel-Verbrauch -50% – Long-Term Saving", "phase": "Phase 5\nEnd-Game"}, {"prio": "44", "station": "₿ Bitcoin Farm Lv3", "voraussetzungen": "Solar Power Lv1, Water Coll. Lv3", "warum": "50 GPU-Slots – maximales passives Einkommen", "phase": "Phase 5\nEnd-Game"}, {"prio": "45", "station": "📦 Stash Lv4", "voraussetzungen": "Generator Lv3, etc.", "warum": "Max Stash 10×68 – riesiges Inventar", "phase": "Phase 5\nEnd-Game"}], "items": [{"station": "🌬️ Air Filtering Unit", "lv": "1", "item": "Gas mask air filter", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🌬️ Air Filtering Unit", "lv": "1", "item": "Military corrugated tube", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🌬️ Air Filtering Unit", "lv": "1", "item": "Military power filter", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "1", "item": "CPU fan", "benoetigt": 15, "habeIch": 0, "fehltNoch": 15, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "1", "item": "Power cord", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "1", "item": "Power supply unit", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "1", "item": "T-Shaped plug", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "1", "item": "VPX Flash Storage Module", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "2", "item": "CPU fan", "benoetigt": 15, "habeIch": 0, "fehltNoch": 15, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "2", "item": "Military power filter", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "2", "item": "Phase control relay", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "2", "item": "Power supply unit", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "2", "item": "Printed circuit board", "benoetigt": 15, "habeIch": 0, "fehltNoch": 15, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "3", "item": "6-STEN-140-M military battery", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "3", "item": "CPU fan", "benoetigt": 25, "habeIch": 0, "fehltNoch": 25, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "3", "item": "Electric motor", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "3", "item": "Pressure gauge", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "₿ Bitcoin Farm", "lv": "3", "item": "Silicone tube", "benoetigt": 15, "habeIch": 0, "fehltNoch": 15, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Analogue thermometer", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Corrugated hose", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Metal spare parts", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Pipe grip wrench", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Pressure gauge", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Radiator helix", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🍶 Booze Generator", "lv": "1", "item": "Silicone tube", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔮 Cultist Circle", "lv": "1", "item": "Already built in Hideout (chalk circle)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "1", "item": "Already present (just mop it)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "2", "item": "Fleece fabric", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "3", "item": "Fleece fabric", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "3", "item": "Insulating tape", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "4", "item": "Fleece fabric", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "4", "item": "Insulating tape", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "4", "item": "Plywood", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "5", "item": "Fleece fabric", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "5", "item": "Insulating tape", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "5", "item": "Plywood", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "6", "item": "Crowbar", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "6", "item": "Sledgehammer", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "6", "item": "Plywood", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🧱 Defective Wall", "lv": "6", "item": "Zip tie", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "1", "item": "Bolt", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "1", "item": "Screw nut", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "1", "item": "Metal spare parts", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "1", "item": "Plywood", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "2", "item": "Bolt", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "2", "item": "Screw nut", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "2", "item": "Metal spare parts", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "2", "item": "Plywood", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "3", "item": "Bolt", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "3", "item": "Screw nut", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "3", "item": "Metal spare parts", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🪖 Gear Rack", "lv": "3", "item": "Plywood", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "1", "item": "Spark plug", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "2", "item": "Bulbex cable cutter", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "2", "item": "Bundle of wires", "benoetigt": 15, "habeIch": 0, "fehltNoch": 15, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "2", "item": "Electric motor", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "2", "item": "Phase control relay", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "3", "item": "Electric motor", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "3", "item": "Metal spare parts", "benoetigt": 7, "habeIch": 0, "fehltNoch": 7, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "3", "item": "Phase control relay", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "3", "item": "Power supply unit", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "⚡ Generator", "lv": "3", "item": "Spark plug", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "Toolset", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "Electric drill", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "Metal cutting scissors", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "Screw nut", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "Bolt", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "WD-40 (100ml)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏋️ Gym", "lv": "1", "item": "Insulating tape", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "1", "item": "Lucky Scav Junk box", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "1", "item": "Bronze lion", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "1", "item": "Golden neck chain", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "2", "item": "Bronze lion", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "2", "item": "Golden neck chain", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "2", "item": "Gold skull ring", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "3", "item": "Bronze lion", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "3", "item": "Golden neck chain", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "3", "item": "Gold skull ring", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏆 Hall of Fame", "lv": "3", "item": "Golden Rooster", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "1", "item": "Classic matches", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "2", "item": "Crickent lighter", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "2", "item": "Dry fuel", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "2", "item": "Hunting matches", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "3", "item": "Bundle of wires", "benoetigt": 8, "habeIch": 0, "fehltNoch": 8, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "3", "item": "Military corrugated tube", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "3", "item": "Phase control relay", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔥 Heating", "lv": "3", "item": "Radiator helix", "benoetigt": 8, "habeIch": 0, "fehltNoch": 8, "itemStatus": "❌ Fehlt"}, {"station": "💡 Illumination", "lv": "1", "item": "Crickent lighter", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "💡 Illumination", "lv": "2", "item": "Bundle of wires", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "💡 Illumination", "lv": "2", "item": "Light bulb", "benoetigt": 14, "habeIch": 0, "fehltNoch": 14, "itemStatus": "❌ Fehlt"}, {"station": "💡 Illumination", "lv": "3", "item": "Bundle of wires", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "💡 Illumination", "lv": "3", "item": "Capacitor", "benoetigt": 7, "habeIch": 0, "fehltNoch": 7, "itemStatus": "❌ Fehlt"}, {"station": "💡 Illumination", "lv": "3", "item": "Energy-saving lamp", "benoetigt": 12, "habeIch": 0, "fehltNoch": 12, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "1", "item": "Factory plan map", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "1", "item": "Intelligence folder", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "1", "item": "Topographic survey map", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "2", "item": "Damaged hard drive", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "2", "item": "Intelligence folder", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "2", "item": "Power cord", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "2", "item": "Secure flash drive", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "3", "item": "Gas analyzer", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "3", "item": "Military COFDM Wireless Signal Transmitter", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "3", "item": "Military cable", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "3", "item": "Secured magnetic tape cassette", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🧠 Intelligence Centre", "lv": "3", "item": "VPX Flash Storage Module", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "1", "item": "Awl", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "1", "item": "Soap", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "1", "item": "Toilet paper", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "1", "item": "Toothbrush", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "2", "item": "Corrugated hose", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "2", "item": "Electric drill", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "2", "item": "KEKTAPE duct tape", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "2", "item": "Pack of screws", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "2", "item": "Sewing kit", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "3", "item": "Corrugated hose", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "3", "item": "Pressure gauge", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "3", "item": "Toolset", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🚽 Lavatory", "lv": "3", "item": "Xenomorph sealing foam", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "📚 Library", "lv": "1", "item": "BakeEzy cookbook", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "📚 Library", "lv": "1", "item": "Chainlet", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "📚 Library", "lv": "1", "item": "Diary", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "📚 Library", "lv": "1", "item": "Horse figurine", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "📚 Library", "lv": "1", "item": "Slim diary", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "📚 Library", "lv": "1", "item": "Tech manual", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "1", "item": "Aseptic bandage", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "1", "item": "Bottle of OLOLO Multivitamins", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "1", "item": "Disposable syringe", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "1", "item": "Pile of meds", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "2", "item": "Bottle of saline solution", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "2", "item": "Esmarch tourniquet", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "2", "item": "Medical blood set", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "2", "item": "Medical tools", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "3", "item": "Bottle of saline solution", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "3", "item": "LEDX Skin Transilluminator", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🏥 Medstation", "lv": "3", "item": "Ophthalmoscope", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "1", "item": "Can of white salt", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "1", "item": "Phase control relay", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "1", "item": "Power cord", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "2", "item": "Alkaline cleaner", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "2", "item": "Corrugated hose", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "2", "item": "Phase control relay", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "2", "item": "Wrench", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "3", "item": "Can of Majaica coffee beans", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "3", "item": "Pack of sodium bicarbonate", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🥫 Nutrition Unit", "lv": "3", "item": "Smoked Chimney drain cleaner", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "1", "item": "Classic matches", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "1", "item": "Duct tape", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "2", "item": "DVD drive", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "2", "item": "Energy-saving lamp", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "2", "item": "Magnet", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "3", "item": "Bundle of wires", "benoetigt": 7, "habeIch": 0, "fehltNoch": 7, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "3", "item": "Capacitor", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "3", "item": "GreenBat lithium battery", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🛏️ Rest Space", "lv": "3", "item": "Power cord", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Bronze lion", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Fierce Hatchling Moonshine", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Golden neck chain", "benoetigt": 8, "habeIch": 0, "fehltNoch": 8, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Golden Rooster", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Gold skull ring", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Lucky Scav Junk Box (empty)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🎒 Scav Case", "lv": "1", "item": "Roler Submariner gold wristwatch", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "1", "item": "Construction measuring tape", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "2", "item": "Pliers Elite", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "2", "item": "TP-200 TNT Brick", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "2", "item": "WD-40 (100ml)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "3", "item": "Bundle of wires", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "3", "item": "NIXXOR lens", "benoetigt": 8, "habeIch": 0, "fehltNoch": 8, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "3", "item": "SSD drive", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔒 Security", "lv": "3", "item": "Working LCD", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🎯 Shooting Range", "lv": "1", "item": "Bolt", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🎯 Shooting Range", "lv": "1", "item": "Duct tape", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🎯 Shooting Range", "lv": "1", "item": "Metal spare parts", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🎯 Shooting Range", "lv": "1", "item": "Pack of nails", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🎯 Shooting Range", "lv": "1", "item": "Pack of screws", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🎯 Shooting Range", "lv": "1", "item": "Screw nut", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "☀️ Solar Power", "lv": "1", "item": "Military cable", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "☀️ Solar Power", "lv": "1", "item": "Military power filter", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "☀️ Solar Power", "lv": "1", "item": "Phased array element", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "☀️ Solar Power", "lv": "1", "item": "Working LCD", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "1", "item": "(keine Items nötig)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "2", "item": "Hand drill", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "2", "item": "Pack of nails", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "2", "item": "Pack of screws", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "3", "item": "Electric drill", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "3", "item": "Pack of nails", "benoetigt": 7, "habeIch": 0, "fehltNoch": 7, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "3", "item": "Pack of screws", "benoetigt": 15, "habeIch": 0, "fehltNoch": 15, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "4", "item": "Bolt", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "4", "item": "Ratchet wrench", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "4", "item": "Screw nut", "benoetigt": 10, "habeIch": 0, "fehltNoch": 10, "itemStatus": "❌ Fehlt"}, {"station": "📦 Stash", "lv": "4", "item": "Shustrilo sealing foam", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "1", "item": "(keine Items nötig)", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "2", "item": "Car battery", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "2", "item": "CPU fan", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "2", "item": "Electric motor", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "2", "item": "Metal spare parts", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "3", "item": "Bundle of wires", "benoetigt": 14, "habeIch": 0, "fehltNoch": 14, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "3", "item": "Car battery", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "3", "item": "Electric motor", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "3", "item": "Metal spare parts", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "💨 Vents", "lv": "3", "item": "Printed circuit board", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "1", "item": "Bolt", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "1", "item": "Corrugated hose", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "1", "item": "Duct tape", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "1", "item": "Screw nut", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "2", "item": "Corrugated hose", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "2", "item": "Electric motor", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "2", "item": "KEKTAPE duct tape", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "2", "item": "Toolset", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "3", "item": "Pliers Elite", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "3", "item": "Ratchet wrench", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "💧 Water Collector", "lv": "3", "item": "Shustrilo sealing foam", "benoetigt": 5, "habeIch": 0, "fehltNoch": 5, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "1", "item": "Bolt", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "1", "item": "Screw nut", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "1", "item": "Metal spare parts", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "1", "item": "Plywood", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "2", "item": "Bolt", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "2", "item": "Screw nut", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "2", "item": "Metal spare parts", "benoetigt": 4, "habeIch": 0, "fehltNoch": 4, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "2", "item": "Plywood", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "3", "item": "Bolt", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "3", "item": "Screw nut", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "3", "item": "Metal spare parts", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🔫 Weapon Rack", "lv": "3", "item": "Plywood", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "1", "item": "Bolt", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "1", "item": "Leatherman Multitool", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "1", "item": "Screw nut", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "2", "item": "Bolt", "benoetigt": 6, "habeIch": 0, "fehltNoch": 6, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "2", "item": "Electric drill", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "2", "item": "Set of files 'Master'", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "2", "item": "Toolset", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "2", "item": "Weapon parts", "benoetigt": 3, "habeIch": 0, "fehltNoch": 3, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "3", "item": "Can of thermite", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "3", "item": "FireKlean gun lube", "benoetigt": 1, "habeIch": 0, "fehltNoch": 1, "itemStatus": "❌ Fehlt"}, {"station": "🔧 Workbench", "lv": "3", "item": "Pliers Elite", "benoetigt": 2, "habeIch": 0, "fehltNoch": 2, "itemStatus": "❌ Fehlt"}]};
+
+    // ─── QUEST ITEMS DATA ─────────────────────────────────────────────────────
+    const QUEST_ITEMS = [
+      { trader: 'Prapor', img: 'https://tarkovtracker.ca/files/PRAPOR.png?v=1.7', items: [
+        { name: 'MP-133 Shotgun', qty: 2, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/Mr133.webp?v=1.7' },
+        { name: 'AKS-74U 6L31 60-rd mag', qty: 3, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/6L31-60-mag_icon.webp?v=1.7' },
+        { name: 'Lower half-mask', qty: 7, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Lower_half-mask_icon.webp?v=1.7' },
+        { name: 'M67 grenade', qty: 10, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/M67icon.webp?v=1.7' },
+        { name: 'BEAR dogtag', qty: 7, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/bear.webp?v=1.7' },
+        { name: 'USEC dogtag', qty: 7, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/usec.webp?v=1.7' },
+        { name: 'Makarov PM', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Makarov.webp?v=1.7' },
+        { name: 'Military battery', qty: 1, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Mil_Batt_icon.webp?v=1.7' },
+        { name: 'M4A1', qty: 1, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/M4a1.webp?v=1.7' },
+        { name: 'AK-74N', qty: 1, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Akn.webp?v=1.7' },
+      ]},
+      { trader: 'Therapist', img: 'https://tarkovtracker.ca/files/Therapiste.png?v=1.7', items: [
+        { name: 'Salewa first aid kit', qty: 3, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/EFT_Salewa-First-Aid-Kit_Icon_2.webp?v=1.7' },
+        { name: 'Gas analyzer', qty: 3, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Gas_Analyzer_Icon.webp?v=1.7' },
+        { name: 'Can of beef stew', qty: 15, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Can_of_beef_stew_Icon.webp?v=1.7' },
+        { name: 'Spark plug', qty: 8, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Spark_Plug_Icon_.webp?v=1.7' },
+        { name: 'Ophthalmoscope', qty: 4, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Ophthalmoscopeicon.webp?v=1.7' },
+        { name: 'OLOLO Multivitamins', qty: 10, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Ololo_icon.webp?v=1.7' },
+        { name: 'Pile of meds', qty: 20, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Pile_of_meds_icon.webp?v=1.7' },
+        { name: 'Defibrillator', qty: 4, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Defibrillatoricon.webp?v=1.7' },
+        { name: 'AHF1-M stimulant', qty: 1, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/AHF1-M_icon.webp?v=1.7' },
+        { name: 'Car battery', qty: 4, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Car_Battery_Icon.webp?v=1.7' },
+        { name: 'TerraGroup Labs keycard', qty: 10, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Terragroup_Labs_access_keycard_icon.webp?v=1.7' },
+        { name: 'Morphine injector', qty: 4, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/EFT_Morphine_Icon.webp?v=1.7' },
+      ]},
+      { trader: 'Skier', img: 'https://tarkovtracker.ca/files/Picture3.png?v=1.7', items: [
+        { name: 'TOZ-106', qty: 1, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Toz.webp?v=1.7' },
+        { name: 'Respirator', qty: 4, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Respirator_icon.webp?v=1.7' },
+        { name: 'Secure Flash drive', qty: 2, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Secure_Flash_drive_Icon.webp?v=1.7' },
+        { name: 'Roler submariner watch', qty: 1, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/Roler_icon.webp?v=1.7' },
+        { name: 'Medical bloodset', qty: 3, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Medical_Bloodset_Icon.webp?v=1.7' },
+        { name: 'USEC dogtag', qty: 7, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/usec.webp?v=1.7' },
+        { name: 'Golden neck chain', qty: 9, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/Golden_neck_chain_Icon.webp?v=1.7' },
+        { name: 'Cultist knife', qty: 12, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Cultist_Knife_View.webp?v=1.7' },
+        { name: 'Thermal scope', qty: 2, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/Thermalicon.webp?v=1.7' },
+        { name: 'Working LCD', qty: 4, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Working_LCD_Icon.webp?v=1.7' },
+        { name: 'Plexiglas', qty: 4, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Plexicon.webp?v=1.7' },
+        { name: 'Military circuit board', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/MilitaryCircuitBoardIcon.webp?v=1.7' },
+      ]},
+      { trader: 'Mechanic', img: 'https://tarkovtracker.ca/files/Picture4.png?v=1.7', items: [
+        { name: 'Toolset', qty: 2, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/Toolsicon.webp?v=1.7' },
+        { name: 'Power cord', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Powercord_icon.webp?v=1.9' },
+        { name: 'Graphics card', qty: 3, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Graphics_Card_icon.webp?v=1.7' },
+        { name: 'Capacitors', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Capacitorsicon.webp?v=1.7' },
+        { name: 'Bundle of wires', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Wiresicon.webp?v=1.7' },
+        { name: 'Wilston cigarettes', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Wilstonicon.webp?v=1.7' },
+        { name: 'Rechargeable battery', qty: 3, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Recicon.webp?v=1.7' },
+        { name: 'Broken GPhone', qty: 7, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Broken_GPhone_Icon.webp?v=1.7' },
+        { name: 'PC CPU', qty: 3, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/PC_CPU_Icon.webp?v=1.7' },
+        { name: 'Printed circuit board', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Circuit_Icon.webp?v=1.7' },
+        { name: 'T-Shaped plug', qty: 4, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/T-Shaped_Plug_Icon.webp?v=1.7' },
+        { name: 'VPX Flash Storage', qty: 1, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/VPXFlashIcon.webp?v=1.7' },
+        { name: 'CPU fan', qty: 15, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/CPU_Fan_Icon.webp?v=1.7' },
+        { name: 'COFDM wireless module', qty: 5, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/COFDM_Icon.webp?v=1.7' },
+        { name: 'UHF RFID reader', qty: 1, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/UHFRFIDIcon.webp?v=1.7' },
+        { name: 'SJ1 TGLabs stimulant', qty: 20, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Combat_stimulant_SJ1_icon.webp?v=1.7' },
+        { name: 'SJ6 TGLabs stimulant', qty: 8, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Combat_stimulant_SJ6_icon.webp?v=1.7' },
+      ]},
+      { trader: 'Peacekeeper', img: 'https://tarkovtracker.ca/files/Picture5.png?v=1.7', items: [
+        { name: 'MRE ration', qty: 5, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/MRE_icon.webp?v=1.7' },
+        { name: 'Clin wiper', qty: 2, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Clin_Wiper_icon.webp?v=1.7' },
+        { name: 'Bleach', qty: 2, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Bleachicon.webp?v=1.7' },
+        { name: 'Gunpowder (FIR)', qty: 3, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/Gunpowder_Icon.webp?v=1.7' },
+        { name: 'Virtex processor', qty: 7, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Virtex_programmable_processor_Icon.webp?v=1.7' },
+        { name: 'UHF RFID reader', qty: 5, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/UHFRFIDIcon.webp?v=1.7' },
+        { name: '5L propane tank', qty: 4, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/5L_propane_tank_icon.webp?v=1.7' },
+        { name: 'COFDM wireless module', qty: 6, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/COFDM_Icon.webp?v=1.7' },
+        { name: 'VPX Flash Storage', qty: 5, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/VPXFlashIcon.webp?v=1.7' },
+        { name: 'Morphine injector', qty: 4, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/EFT_Morphine_Icon.webp?v=1.7' },
+      ]},
+      { trader: 'Ragman', img: 'https://tarkovtracker.ca/files/Picture6.png?v=1.7', items: [
+        { name: 'Cowboy hat', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Cow_boy_hat_icon.webp?v=1.7' },
+        { name: 'Pilgrim backpack', qty: 1, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Pilgrim_Backpack_icon.webp?v=1.7' },
+        { name: 'Bronze lion', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Bronze_Lion_Icon.webp?v=1.7' },
+        { name: 'Ripstop fabric', qty: 10, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Ripstop_icon.webp?v=1.7' },
+        { name: 'Aramid fabric', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Aramid_Icon_.webp?v=1.7' },
+        { name: 'Cordura fabric', qty: 10, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Cordura_Icon.webp?v=1.7' },
+        { name: 'Fleece fabric', qty: 10, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Fleece_Icon.webp?v=1.7' },
+        { name: 'KekTape duct tape', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/KEKTape_icon.webp?v=1.7' },
+        { name: 'GHOST balaclava', qty: 1, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/GHOSTBalaclavaIcon.webp?v=1.7' },
+      ]},
+      { trader: 'Jaeger', img: 'https://tarkovtracker.ca/files/Picture8.png?v=1.7', items: [
+        { name: 'Lunchbox', qty: 5, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Lunchbox_icon.webp?v=1.7' },
+        { name: 'CMS kit', qty: 2, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/CMS_Icon.webp?v=1.7' },
+        { name: 'Noodles', qty: 2, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Noodles_Icon.webp?v=1.7' },
+        { name: 'TerraGroup Labs keycard', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Terragroup_Labs_access_keycard_icon.webp?v=1.7' },
+        { name: 'Secure Flash drive', qty: 3, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/Secure_Flash_drive_Icon.webp?v=1.7' },
+        { name: 'Fort armor', qty: 2, fir: true,  craft: false, img: 'https://tarkovtracker.ca/files/FORT_armor_icon.webp' },
+        { name: 'Wartech gear rig', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/Wartech_gear_rig_icon.webp?v=1.7' },
+        { name: 'Vodka', qty: 10, fir: false, craft: true,  img: 'https://tarkovtracker.ca/files/VodkaIcon.webp?v=1.7' },
+        { name: 'Metal fuel tank', qty: 2, fir: false, craft: false, img: 'https://tarkovtracker.ca/files/metal-fuel-tank-icon.webp?v=1.8' },
+      ]},
+    ];
+
+    function buildDefault() {
+      return {
+        stations: RAW.stations.map(s => ({ ...s })),
+        items:    RAW.items.map(i => ({ ...i })),
+        upgrades: RAW.upgrades.map(u => ({ ...u })),
+        notes:    '',
+        questItems: QUEST_ITEMS.map(trader => ({
+          trader: trader.trader,
+          items: trader.items.map(item => ({ ...item, have: 0, done: false }))
+        })),
+      };
+    }
+
+    // ─── STATE & LOCALSTORAGE ────────────────────────────────────────────────
+    let state = loadState();
+    let saveTimer = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('eft-tracker');
+        if (saved) {
+          const d = JSON.parse(saved);
+          const def = buildDefault();
+          // Merge saved progress into fresh default (handles new items added later)
+          if (d.stations)   def.stations.forEach((s,i) => { if(d.stations[i]) s.aktLv = d.stations[i].aktLv || 0; });
+          if (d.items)      def.items.forEach((item,i) => { if(d.items[i]) item.habeIch = d.items[i].habeIch || 0; });
+          if (d.notes)      def.notes = d.notes;
+          if (d.questItems) def.questItems.forEach((t,ti) => {
+            if(d.questItems[ti]) t.items.forEach((item,ii) => {
+              if(d.questItems[ti].items && d.questItems[ti].items[ii]) {
+                item.have = d.questItems[ti].items[ii].have || 0;
+                item.done = d.questItems[ti].items[ii].done || false;
+              }
+            });
+          });
+          return def;
+        }
+      } catch(e) { console.warn('State load failed:', e); }
+      return buildDefault();
+    }
+
+    function save() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem('eft-tracker', JSON.stringify({
+            stations:   state.stations.map(s => ({ aktLv: s.aktLv })),
+            items:      state.items.map(i => ({ habeIch: i.habeIch || 0 })),
+            notes:      state.notes || '',
+            questItems: state.questItems.map(t => ({ items: t.items.map(i => ({ have: i.have, done: i.done })) })),
+          }));
+        } catch(e) { console.warn('Save failed:', e); }
+        showSaved();
+      }, 400);
+    }
+
+    // Boot straight into app
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('app-screen').style.display = 'block';
+      renderAll();
+    });
+
+    function showSaved() {
+      const el = document.getElementById('save-indicator');
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1800);
+    }
+    function showError(msg) {
+      const el = document.getElementById('save-indicator');
+      el.textContent = '⚠ ' + msg;
+      el.style.background = 'rgba(224,80,80,0.15)';
+      el.style.borderColor = 'var(--red)';
+      el.style.color = 'var(--red)';
+      el.classList.add('show');
+      setTimeout(() => {
+        el.classList.remove('show');
+        el.textContent = '✓ Gespeichert';
+        el.style.background = '';
+        el.style.borderColor = '';
+        el.style.color = '';
+      }, 3500);
+    }
+
+    // ─── TABS ─────────────────────────────────────────────────────────────────
+    window.switchTab = (tab) => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+    };
+
+    // ─── RENDER ALL ───────────────────────────────────────────────────────────
+    function renderAll() {
+      renderStations();
+      renderNotes();
+      renderQuestItems();
+      initItemFilters();
+      renderItems();
+      renderUpgrades();
+    }
+
+    // ─── STATIONS ─────────────────────────────────────────────────────────────
+    function renderStations() {
+      const grid = document.getElementById('station-grid');
+      grid.innerHTML = '';
+      let built = 0;
+
+      state.stations.forEach((s, idx) => {
+        const isMaxed = s.aktLv >= s.maxLv;
+        const pct = s.maxLv > 0 ? (s.aktLv / s.maxLv * 100) : 0;
+        if (s.aktLv > 0) built++;
+
+        const card = document.createElement('div');
+        card.className = 'station-card' + (isMaxed ? ' maxed' : '');
+
+        const statusClass = isMaxed ? 'maxed' : (s.aktLv > 0 ? 'built' : 'none');
+        const statusText  = isMaxed ? '✅ Maxed!' : (s.aktLv > 0 ? `⚡ Lv.${s.aktLv} gebaut` : '🔴 Nicht gebaut');
+        const nextLines   = (s.nextUpgrade && s.nextUpgrade !== '–') ? s.nextUpgrade.split('\\n').slice(0,4).join('<br>') : '–';
+
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="card-name">${s.name}</div>
+            <div class="card-category">${s.kategorie}</div>
+          </div>
+          <div class="level-row">
+            <div class="level-label">Lv ${s.aktLv}/${s.maxLv}</div>
+            <div class="level-bar"><div class="level-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="status-badge ${statusClass}">${statusText}</div>
+          <div class="level-control">
+            <button class="lv-btn" onclick="changeLevel(${idx},-1)">−</button>
+            <div class="lv-display">Lv ${s.aktLv} / ${s.maxLv}</div>
+            <button class="lv-btn" onclick="changeLevel(${idx},+1)">+</button>
+          </div>
+          ${s.nextUpgrade && s.nextUpgrade !== '–' ? `<div class="card-section"><div class="card-section-label">Nächstes Upgrade</div><div class="card-section-value" style="font-size:12px;color:var(--text-dim)">${nextLines}</div></div>` : ''}
+          ${s.nutzen ? `<div class="card-section"><div class="card-section-label">Nutzen</div><div class="card-section-value" style="font-size:12px">${s.nutzen}</div></div>` : ''}
+        `;
+        grid.appendChild(card);
+      });
+
+      const total = state.stations.length;
+      const pct   = Math.round(built / total * 100);
+      document.getElementById('header-progress').textContent    = `${built}/${total} Stationen`;
+      document.getElementById('main-progress-bar').style.width  = pct + '%';
+      document.getElementById('main-progress-stat').textContent = `${built} / ${total} Stationen gebaut`;
+      document.getElementById('main-progress-pct').textContent  = pct + '%';
+    }
+
+    window.changeLevel = (idx, delta) => {
+      const s = state.stations[idx];
+      s.aktLv  = Math.max(0, Math.min(s.maxLv, s.aktLv + delta));
+      s.status = s.aktLv >= s.maxLv ? '✅ Maxed!' : (s.aktLv > 0 ? '⚡ Gebaut' : '🔴 Nicht gebaut');
+      save();
+      renderStations();
+    };
+
+    // ─── NOTES ────────────────────────────────────────────────────────────────
+    function renderNotes() {
+      const ta = document.getElementById('notes-textarea');
+      if (ta) ta.value = state.notes || '';
+    }
+
+    window.setNotes = (val) => {
+      state.notes = val;
+      save();
+    };
+
+    // ─── QUEST ITEMS ──────────────────────────────────────────────────────────
+    function renderQuestItems() {
+      const container = document.getElementById('quest-items-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      state.questItems.forEach((traderState, ti) => {
+        const def = QUEST_ITEMS[ti];
+        const total = traderState.items.length;
+        const done  = traderState.items.filter(i => i.done).length;
+        const pct   = Math.round(done / total * 100);
+
+        const section = document.createElement('div');
+        section.className = 'qi-section';
+        section.innerHTML = `
+          <div class="qi-trader-header">
+            <img class="qi-trader-img" src="${def.img}" alt="${def.trader}" onerror="this.style.display='none'">
+            <div class="qi-trader-name">${def.trader}</div>
+            <div class="qi-trader-progress">
+              <div class="qi-prog-bar-bg"><div class="qi-prog-bar-fill" style="width:${pct}%"></div></div>
+              <div class="qi-prog-label">${done}/${total}</div>
+            </div>
+          </div>
+          <div class="qi-grid" id="qi-grid-${ti}"></div>
+        `;
+        container.appendChild(section);
+
+        const grid = section.querySelector(`#qi-grid-${ti}`);
+        traderState.items.forEach((item, ii) => {
+          const def_item = def.items[ii];
+          const card = document.createElement('div');
+          card.className = 'qi-card' + (item.done ? ' qi-done' : '');
+          const remaining = Math.max(0, def_item.qty - (item.have || 0));
+          card.innerHTML = `
+            <div class="qi-img-wrap">
+              <img class="qi-item-img" src="${def_item.img}" alt="${def_item.name}" onerror="this.style.opacity='0.3'">
+              ${item.done ? '<div class="qi-checkmark">✓</div>' : ''}
+            </div>
+            <div class="qi-item-name">${def_item.name}</div>
+            <div class="qi-badges">
+              ${def_item.fir  ? '<span class="qi-badge qi-fir">FIR</span>'   : '<span class="qi-badge qi-nofir">*FIR</span>'}
+              ${def_item.craft? '<span class="qi-badge qi-craft">+craft</span>' : ''}
+            </div>
+            <div class="qi-qty-row">
+              <button class="qi-btn" onclick="qiChange(${ti},${ii},-1)">−</button>
+              <span class="qi-qty-display">${item.have || 0} / ${def_item.qty}</span>
+              <button class="qi-btn" onclick="qiChange(${ti},${ii},+1)">+</button>
+            </div>
+            <div class="qi-remaining" style="color:${remaining===0?'var(--green)':'var(--text-dim)'}">
+              ${remaining === 0 ? '✅ Komplett' : `noch ${remaining} fehlt`}
+            </div>
+            <button class="qi-toggle-btn ${item.done?'qi-toggle-done':''}" onclick="qiToggle(${ti},${ii})">
+              ${item.done ? '↩ Zurücksetzen' : '✓ Abgegeben'}
+            </button>
+          `;
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    window.qiChange = (ti, ii, delta) => {
+      const item    = state.questItems[ti].items[ii];
+      const def_qty = QUEST_ITEMS[ti].items[ii].qty;
+      item.have = Math.max(0, Math.min(def_qty, (item.have || 0) + delta));
+      if (item.have >= def_qty) item.done = true;
+      save();
+      renderQuestItems();
+    };
+
+    window.qiToggle = (ti, ii) => {
+      const item = state.questItems[ti].items[ii];
+      item.done  = !item.done;
+      if (item.done) item.have = QUEST_ITEMS[ti].items[ii].qty;
+      else           item.have = 0;
+      save();
+      renderQuestItems();
+    };
+
+    // ─── ITEMS ────────────────────────────────────────────────────────────────
+    function initItemFilters() {
+      const sel = document.getElementById('item-station-filter');
+      sel.innerHTML = '<option value="">Alle Stationen</option>';
+      [...new Set(state.items.map(i => i.station))].forEach(s => {
+        const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o);
+      });
+    }
+
+    window.renderItems = () => {
+      const search  = document.getElementById('item-search').value.toLowerCase();
+      const stF     = document.getElementById('item-station-filter').value;
+      const stS     = document.getElementById('item-status-filter').value;
+      const tbody   = document.getElementById('item-tbody');
+      tbody.innerHTML = '';
+      state.items.forEach((item, idx) => {
+        if (search && !item.item.toLowerCase().includes(search) && !item.station.toLowerCase().includes(search)) return;
+        if (stF && item.station !== stF) return;
+        const fehlt = Math.max(0, item.benoetigt - (item.habeIch || 0));
+        if (stS === 'missing' && fehlt === 0) return;
+        if (stS === 'done'    && fehlt > 0)   return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-size:12px">${item.station}</td>
+          <td style="text-align:center;font-family:'Share Tech Mono'">${item.lv}</td>
+          <td style="font-weight:600">${item.item}</td>
+          <td style="text-align:center;font-family:'Share Tech Mono'">${item.benoetigt}</td>
+          <td style="text-align:center"><input class="qty-input" type="number" min="0" max="${item.benoetigt}" value="${item.habeIch||0}" onchange="setItemQty(${idx},this.value)"></td>
+          <td style="text-align:center;color:${fehlt>0?'var(--red)':'var(--green)'};font-family:'Share Tech Mono'">${fehlt}</td>
+          <td><span class="${fehlt===0?'item-status-ok':'item-status-miss'}">${fehlt===0?'✅ OK':'❌ Fehlt'}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    };
+
+    window.setItemQty = (idx, val) => {
+      state.items[idx].habeIch   = parseInt(val) || 0;
+      state.items[idx].fehltNoch = Math.max(0, state.items[idx].benoetigt - state.items[idx].habeIch);
+      save();
+      window.renderItems();
+    };
+
+    // ─── UPGRADES ─────────────────────────────────────────────────────────────
+    function renderUpgrades() {
+      const list = document.getElementById('upgrade-list');
+      list.innerHTML = '';
+      state.upgrades.forEach(u => {
+        const phaseNum = u.phase ? (u.phase.match(/\d+/)?.[0] || '1') : '1';
+        const phaseShort = u.phase ? u.phase.replace('\\n',' ') : '';
+        const div = document.createElement('div');
+        div.className = 'upgrade-row';
+        div.innerHTML = `
+          <div class="upgrade-prio">${u.prio}</div>
+          <div class="upgrade-station">${u.station}</div>
+          <div class="upgrade-req">${u.voraussetzungen||'–'}</div>
+          <div class="upgrade-why">${u.warum}</div>
+          <div class="upgrade-phase phase-${phaseNum}">${phaseShort}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // ─── IMAGE MODAL ──────────────────────────────────────────────────────────
+    window.openModal  = src => { document.getElementById('modal-img').src = src; document.getElementById('img-modal').classList.add('open'); };
+    window.closeModal = ()  => { document.getElementById('img-modal').classList.remove('open'); };
+    document.getElementById('img-modal').addEventListener('click', e => { if (e.target === e.currentTarget) window.closeModal(); });
+
+  </script>
+
+  <style>
+    :root {
+      --bg: #0a0b0d;
+      --surface: #111318;
+      --surface2: #181c22;
+      --border: #2a3040;
+      --accent: #c8a84b;
+      --accent2: #e8c96a;
+      --red: #e05050;
+      --green: #4caf7d;
+      --yellow: #f0c040;
+      --blue: #5090e0;
+      --text: #c8cdd8;
+      --text-dim: #606878;
+      --glow: rgba(200,168,75,0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 15px; min-height: 100vh; overflow-x: hidden; }
+    body::before { content:''; position:fixed; inset:0; background-image: linear-gradient(rgba(200,168,75,0.03) 1px,transparent 1px), linear-gradient(90deg,rgba(200,168,75,0.03) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; z-index:0; }
+
+    /* ── APP SCREEN ── */
+    #app-screen { display:none; }
+
+    /* ── HEADER ── */
+    header { position:sticky; top:0; z-index:100; background:rgba(10,11,13,0.95); border-bottom:1px solid var(--accent); backdrop-filter:blur(8px); padding:0 24px; box-shadow:0 0 30px rgba(200,168,75,0.12); }
+    .header-inner { max-width:1400px; margin:0 auto; display:flex; align-items:center; gap:16px; height:60px; }
+    .logo { font-family:'Orbitron',sans-serif; font-size:16px; font-weight:900; color:var(--accent); text-transform:uppercase; letter-spacing:2px; white-space:nowrap; }
+    .logo span { color:var(--text-dim); font-size:11px; display:block; font-family:'Share Tech Mono'; font-weight:400; letter-spacing:1px; }
+    nav { display:flex; gap:4px; }
+    .tab-btn { background:none; border:1px solid transparent; color:var(--text-dim); font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:1px; padding:6px 12px; cursor:pointer; transition:all 0.2s; border-radius:3px; }
+    .tab-btn:hover { color:var(--accent); border-color:var(--border); }
+    .tab-btn.active { color:var(--accent); border-color:var(--accent); background:rgba(200,168,75,0.08); }
+    .header-right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+    .progress-badge { font-family:'Share Tech Mono'; font-size:12px; color:var(--accent); background:rgba(200,168,75,0.1); border:1px solid var(--accent); padding:4px 10px; border-radius:3px; white-space:nowrap; }
+
+
+    /* ── MAIN ── */
+    main { max-width:1400px; margin:0 auto; padding:24px; position:relative; z-index:1; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .section-title { font-family:'Orbitron',sans-serif; font-size:13px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:3px; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+    .section-title::after { content:''; flex:1; height:1px; background:linear-gradient(to right,var(--accent),transparent); }
+
+    /* ── STATIONS ── */
+    .station-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:16px; }
+    .station-card { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:16px; transition:border-color 0.2s,box-shadow 0.2s; position:relative; overflow:hidden; }
+    .station-card::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:var(--accent); opacity:0; transition:opacity 0.2s; }
+    .station-card:hover { border-color:var(--accent); box-shadow:0 0 20px var(--glow); }
+    .station-card:hover::before { opacity:1; }
+    .station-card.maxed { border-color:var(--green); }
+    .station-card.maxed::before { background:var(--green); opacity:1; }
+    .card-header { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+    .card-name { font-size:15px; font-weight:700; color:#fff; flex:1; line-height:1.3; }
+    .card-category { font-family:'Share Tech Mono'; font-size:10px; color:var(--text-dim); background:var(--surface2); border:1px solid var(--border); padding:2px 7px; border-radius:2px; white-space:nowrap; }
+    .level-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .level-label { font-family:'Share Tech Mono'; font-size:11px; color:var(--text-dim); white-space:nowrap; }
+    .level-bar { flex:1; height:6px; background:var(--surface2); border-radius:3px; overflow:hidden; }
+    .level-fill { height:100%; background:linear-gradient(to right,var(--accent),var(--accent2)); border-radius:3px; }
+    .station-card.maxed .level-fill { background:linear-gradient(to right,var(--green),#6dcc9a); }
+    .status-badge { display:inline-block; font-family:'Share Tech Mono'; font-size:11px; padding:3px 9px; border-radius:3px; margin-bottom:10px; }
+    .status-badge.maxed { background:rgba(76,175,125,0.15); color:var(--green); border:1px solid var(--green); }
+    .status-badge.built { background:rgba(80,144,224,0.15); color:var(--blue); border:1px solid var(--blue); }
+    .status-badge.none  { background:rgba(224,80,80,0.1); color:var(--red); border:1px solid rgba(224,80,80,0.4); }
+    .level-control { display:flex; align-items:center; gap:8px; margin-top:10px; }
+    .lv-btn { width:28px;height:28px; background:var(--surface2); border:1px solid var(--border); color:var(--text); font-size:16px; cursor:pointer; border-radius:3px; display:flex;align-items:center;justify-content:center; transition:all 0.15s; }
+    .lv-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .lv-display { font-family:'Share Tech Mono'; font-size:13px; color:var(--accent); min-width:60px; text-align:center; }
+    .card-section { margin-top:8px; }
+    .card-section-label { font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); margin-bottom:3px; }
+    .card-section-value { font-size:13px; color:var(--text); line-height:1.5; }
+
+    /* ── PROGRESS BAR ── */
+    .overall-progress { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; gap:20px; }
+    .progress-bar-wrap { flex:1; }
+    .progress-bar-bg { height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; }
+    .progress-bar-fill { height:100%; background:linear-gradient(to right,var(--accent),var(--accent2)); border-radius:4px; transition:width 0.6s; }
+    .progress-stat { font-family:'Share Tech Mono'; font-size:12px; color:var(--text-dim); margin-top:5px; }
+    .progress-pct { font-family:'Orbitron',sans-serif; font-size:22px; font-weight:700; color:var(--accent); white-space:nowrap; }
+
+    /* ── TABLES ── */
+    .quest-table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; }
+    th { font-family:'Share Tech Mono'; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); background:var(--surface2); padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+    td { padding:10px 12px; border-bottom:1px solid var(--border); font-size:14px; vertical-align:top; }
+    tr:hover td { background:rgba(200,168,75,0.03); }
+    .status-select { background:var(--surface2); border:1px solid var(--border); color:var(--text); font-family:'Rajdhani',sans-serif; font-size:13px; padding:3px 6px; border-radius:3px; cursor:pointer; width:100%; }
+    .note-input { background:var(--surface2); border:1px solid var(--border); color:var(--text); font-family:'Rajdhani',sans-serif; font-size:13px; padding:6px 8px; border-radius:3px; width:100%; resize:vertical; min-height:44px; }
+    .note-input:focus,.status-select:focus { outline:none; border-color:var(--accent); }
+    .screenshot-area { display:flex; flex-direction:column; gap:6px; }
+    .screenshot-thumb { max-width:120px; max-height:80px; object-fit:cover; border-radius:3px; border:1px solid var(--border); cursor:pointer; }
+    .upload-btn { display:inline-flex; align-items:center; gap:6px; background:var(--surface2); border:1px dashed var(--border); color:var(--text-dim); font-family:'Rajdhani',sans-serif; font-size:12px; padding:5px 10px; border-radius:3px; cursor:pointer; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap; transition:all 0.2s; }
+    .upload-btn:hover { border-color:var(--accent); color:var(--accent); }
+    input[type="file"] { display:none; }
+
+    /* ── ITEMS ── */
+    .filter-row { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
+    .filter-input { background:var(--surface); border:1px solid var(--border); color:var(--text); font-family:'Share Tech Mono'; font-size:13px; padding:7px 12px; border-radius:3px; flex:1; min-width:200px; }
+    .filter-input:focus { outline:none; border-color:var(--accent); }
+    .filter-select { background:var(--surface); border:1px solid var(--border); color:var(--text); font-family:'Share Tech Mono'; font-size:12px; padding:7px 12px; border-radius:3px; }
+    .qty-input { width:60px; background:var(--surface2); border:1px solid var(--border); color:var(--accent); font-family:'Share Tech Mono'; font-size:13px; padding:3px 6px; border-radius:3px; text-align:center; }
+    .qty-input:focus { outline:none; border-color:var(--accent); }
+    .item-status-ok   { color:var(--green); font-family:'Share Tech Mono'; font-size:12px; }
+    .item-status-miss { color:var(--red);   font-family:'Share Tech Mono'; font-size:12px; }
+
+    /* ── UPGRADES ── */
+    .upgrade-list { display:flex; flex-direction:column; gap:8px; }
+    .upgrade-row { display:grid; grid-template-columns:44px 1fr 180px 1fr 120px; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:5px; padding:10px 14px; transition:border-color 0.2s; }
+    .upgrade-row:hover { border-color:var(--accent); }
+    .upgrade-prio { font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; color:var(--accent); text-align:center; }
+    .upgrade-station { font-size:14px; font-weight:700; color:#fff; }
+    .upgrade-req { font-size:12px; color:var(--text-dim); font-family:'Share Tech Mono'; }
+    .upgrade-why { font-size:13px; color:var(--text); }
+    .upgrade-phase { font-family:'Share Tech Mono'; font-size:10px; padding:3px 8px; border-radius:2px; text-align:center; line-height:1.4; }
+    .phase-1 { color:var(--green);  background:rgba(76,175,125,0.1);  border:1px solid rgba(76,175,125,0.3); }
+    .phase-2 { color:var(--blue);   background:rgba(80,144,224,0.1);  border:1px solid rgba(80,144,224,0.3); }
+    .phase-3 { color:var(--yellow); background:rgba(240,192,64,0.1);  border:1px solid rgba(240,192,64,0.3); }
+    .phase-4 { color:var(--accent); background:rgba(200,168,75,0.1);  border:1px solid rgba(200,168,75,0.3); }
+    .phase-5 { color:var(--red);    background:rgba(224,80,80,0.1);   border:1px solid rgba(224,80,80,0.3); }
+
+    .notes-textarea {
+      width: 100%;
+      height: calc(100vh - 260px);
+      min-height: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      padding: 20px 24px;
+      resize: none;
+      transition: border-color 0.2s;
+    }
+    .notes-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 20px var(--glow); }
+    .notes-textarea::placeholder { color: var(--text-dim); }
+    /* ── QUEST ITEMS ── */
+    .qi-legend { font-size:12px; color:var(--text-dim); margin-bottom:20px; display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+    .qi-section { margin-bottom:32px; }
+    .qi-trader-header { display:flex; align-items:center; gap:14px; margin-bottom:14px; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:12px 16px; }
+    .qi-trader-img { height:44px; width:auto; object-fit:contain; filter:drop-shadow(0 0 6px rgba(200,168,75,0.3)); }
+    .qi-trader-name { font-family:'Orbitron',sans-serif; font-size:14px; font-weight:700; color:var(--accent); min-width:100px; }
+    .qi-trader-progress { flex:1; display:flex; align-items:center; gap:10px; }
+    .qi-prog-bar-bg { flex:1; height:6px; background:var(--surface2); border-radius:3px; overflow:hidden; }
+    .qi-prog-bar-fill { height:100%; background:linear-gradient(to right,var(--accent),var(--accent2)); border-radius:3px; transition:width 0.5s; }
+    .qi-prog-label { font-family:'Share Tech Mono'; font-size:12px; color:var(--text-dim); white-space:nowrap; }
+    .qi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:10px; }
+    .qi-card { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:12px 10px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; transition:border-color 0.2s,box-shadow 0.2s; position:relative; }
+    .qi-card:hover { border-color:var(--accent); box-shadow:0 0 14px var(--glow); }
+    .qi-card.qi-done { border-color:var(--green); background:rgba(76,175,125,0.05); }
+    .qi-img-wrap { position:relative; width:60px; height:60px; display:flex; align-items:center; justify-content:center; }
+    .qi-item-img { max-width:56px; max-height:56px; object-fit:contain; }
+    .qi-checkmark { position:absolute; inset:0; background:rgba(76,175,125,0.3); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--green); }
+    .qi-item-name { font-size:11px; font-weight:600; color:var(--text); line-height:1.3; min-height:28px; }
+    .qi-badges { display:flex; gap:4px; flex-wrap:wrap; justify-content:center; }
+    .qi-badge { font-family:'Share Tech Mono'; font-size:9px; padding:1px 5px; border-radius:2px; border:1px solid; }
+    .qi-fir   { color:var(--red);    border-color:rgba(224,80,80,0.5);   background:rgba(224,80,80,0.1); }
+    .qi-nofir { color:var(--text-dim); border-color:var(--border);       background:var(--surface2); }
+    .qi-craft { color:var(--blue);   border-color:rgba(80,144,224,0.4);  background:rgba(80,144,224,0.1); }
+    .qi-qty-row { display:flex; align-items:center; gap:6px; }
+    .qi-btn { width:22px; height:22px; background:var(--surface2); border:1px solid var(--border); color:var(--text); font-size:14px; border-radius:3px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; padding:0; }
+    .qi-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .qi-qty-display { font-family:'Share Tech Mono'; font-size:12px; color:var(--accent); min-width:42px; text-align:center; }
+    .qi-remaining { font-family:'Share Tech Mono'; font-size:10px; }
+    .qi-toggle-btn { width:100%; background:transparent; border:1px solid var(--border); color:var(--text-dim); font-family:'Rajdhani',sans-serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; padding:4px 6px; border-radius:3px; cursor:pointer; transition:all 0.2s; margin-top:2px; }
+    .qi-toggle-btn:hover { border-color:var(--green); color:var(--green); }
+    .qi-toggle-btn.qi-toggle-done { border-color:var(--green); color:var(--green); background:rgba(76,175,125,0.1); }
+    .qi-toggle-btn.qi-toggle-done:hover { border-color:var(--red); color:var(--red); background:rgba(224,80,80,0.08); }
+    .add-btn { display:inline-flex; align-items:center; gap:6px; background:transparent; border:1px solid var(--accent); color:var(--accent); font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:7px 14px; border-radius:3px; cursor:pointer; transition:all 0.2s; margin-top:16px; }
+    .add-btn:hover { background:rgba(200,168,75,0.1); }
+
+    #save-indicator { position:fixed; bottom:20px; right:24px; font-family:'Share Tech Mono'; font-size:12px; padding:8px 14px; border-radius:4px; background:rgba(76,175,125,0.15); border:1px solid var(--green); color:var(--green); z-index:999; opacity:0; transition:opacity 0.3s; pointer-events:none; }
+    #save-indicator.show { opacity:1; }
+
+    .img-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; align-items:center; justify-content:center; }
+    .img-modal.open { display:flex; }
+    .img-modal img { max-width:90vw; max-height:90vh; border:2px solid var(--accent); border-radius:4px; }
+    .img-modal-close { position:absolute; top:20px;right:24px; font-size:28px; color:var(--accent); cursor:pointer; font-family:'Share Tech Mono'; }
+
+    @media(max-width:768px) {
+      .station-grid { grid-template-columns:1fr; }
+      .upgrade-row { grid-template-columns:32px 1fr 1fr; }
+      nav { overflow-x:auto; }
+      .header-inner { flex-wrap:wrap; height:auto; padding:8px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── APP SCREEN ──────────────────────────────────────────────────────── -->
+<div id="app-screen">
+  <header>
+    <div class="header-inner">
+      <div class="logo">☠ EFT Tracker <span>Hideout · Quests · Items</span></div>
+      <nav>
+        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">📊 Übersicht</button>
+        <button class="tab-btn" data-tab="notes"    onclick="switchTab('notes')">📝 Notizen</button>
+        <button class="tab-btn" data-tab="questItems" onclick="switchTab('questItems')">📦 Quest Items</button>
+        <button class="tab-btn" data-tab="items"    onclick="switchTab('items')">🎒 Items</button>
+        <button class="tab-btn" data-tab="order"    onclick="switchTab('order')">🗺️ Reihenfolge</button>
+      </nav>
+      <div class="header-right">
+        <div class="progress-badge" id="header-progress">–</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Übersicht -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="overall-progress">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-bg"><div class="progress-bar-fill" id="main-progress-bar" style="width:0%"></div></div>
+          <div class="progress-stat" id="main-progress-stat">–</div>
+        </div>
+        <div class="progress-pct" id="main-progress-pct">0%</div>
+      </div>
+      <div class="section-title">Alle Stationen</div>
+      <div class="station-grid" id="station-grid"></div>
+    </div>
+
+    <!-- Notizen -->
+    <div class="tab-panel" id="tab-notes">
+      <div class="section-title">Notizen</div>
+      <textarea
+        id="notes-textarea"
+        class="notes-textarea"
+        placeholder="Schreib hier alles rein – Quest-Tipps, Spawn-Locations, Build-Pläne, Einkaufslisten…"
+        oninput="setNotes(this.value)"
+      ></textarea>
+    </div>
+
+    <!-- Quest Items -->
+    <div class="tab-panel" id="tab-questItems">
+      <div class="section-title">Quest Item Tracker – nach Händler</div>
+      <div class="qi-legend">
+        <span class="qi-badge qi-fir">FIR</span> Found In Raid erforderlich &nbsp;|&nbsp;
+        <span class="qi-badge qi-nofir">*FIR</span> FIR nicht erforderlich &nbsp;|&nbsp;
+        <span class="qi-badge qi-craft">+craft</span> craftbar
+      </div>
+      <div id="quest-items-container"></div>
+    </div>
+
+    <!-- Items -->
+    <div class="tab-panel" id="tab-items">
+      <div class="filter-row">
+        <input class="filter-input" type="text" id="item-search" placeholder="Item suchen…" oninput="renderItems()">
+        <select class="filter-select" id="item-station-filter" onchange="renderItems()"><option value="">Alle Stationen</option></select>
+        <select class="filter-select" id="item-status-filter" onchange="renderItems()">
+          <option value="">Alle</option>
+          <option value="missing">❌ Fehlt noch</option>
+          <option value="done">✅ Komplett</option>
+        </select>
+      </div>
+      <div class="section-title">Item Checkliste</div>
+      <div class="quest-table-wrap">
+        <table>
+          <thead><tr><th>Station</th><th>Lv.</th><th>Item</th><th>Benötigt</th><th>Habe ich</th><th>Fehlt</th><th>Status</th></tr></thead>
+          <tbody id="item-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Upgrade Order -->
+    <div class="tab-panel" id="tab-order">
+      <div class="section-title">Empfohlene Upgrade Reihenfolge</div>
+      <div class="upgrade-list" id="upgrade-list"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Image modal -->
+<div class="img-modal" id="img-modal">
+  <span class="img-modal-close" onclick="closeModal()">✕</span>
+  <img id="modal-img" src="" alt="">
+</div>
+<div id="save-indicator">✓ Gespeichert</div>
+
+</body>
+</html>
